@@ -1,0 +1,188 @@
+/* ============================================================= */
+/* base.css — reset, variáveis (paleta), tipografia e fundo       */
+/* Paleta derivada do protótipo: navy escuro, ciano neon, roxo,   */
+/* verde-limão de progresso, e tons metálicos da esteira.         */
+/* ============================================================= */
+
+/* ---------- Variáveis globais (design tokens) ---------- */
+:root {
+  /* Cores principais do brief */
+  --azul-escuro: #0D1B2A;     /* fundo base */
+  --ciano: #00F0FF;           /* acento neon principal */
+  --roxo: #7B2FBE;            /* acento secundário / glow */
+
+  /* Tons derivados do protótipo */
+  --navy-900: #0a1622;        /* fundo mais profundo */
+  --navy-800: #0D1B2A;        /* fundo padrão */
+  --navy-700: #142436;        /* painéis */
+  --navy-600: #1c3048;        /* cards */
+  --navy-500: #24405c;        /* bordas suaves */
+
+  --ciano-claro: #6ff7ff;
+  --ciano-escuro: #00b8c4;
+  --roxo-claro: #a45ce0;
+
+  --verde: #5BE327;           /* barra de progresso / acerto */
+  --verde-claro: #8cf25a;
+  --vermelho: #ff4d5e;        /* erro */
+  --amarelo: #FFB627;         /* bloco / destaque */
+
+  /* Blocos de dados (criaturas) */
+  --bloco-verde: #5BE327;
+  --bloco-amarelo: #FFB627;
+  --bloco-ciano: #00F0FF;
+  --bloco-roxo: #b15cff;
+
+  /* Metal da esteira */
+  --metal-claro: #b8c4ce;
+  --metal: #8b97a3;
+  --metal-escuro: #5a6570;
+
+  /* Texto */
+  --texto: #e6f1ff;
+  --texto-suave: #9fb3c8;
+  --texto-apagado: #6b7f96;
+
+  /* Tipografia */
+  --fonte-pixel: 'Press Start 2P', monospace;  /* títulos e botões */
+  --fonte-mono: 'VT323', monospace;            /* corpo/dados, mais legível */
+
+  /* Espaçamento base (escala de 8px) */
+  --esp-1: 8px;
+  --esp-2: 16px;
+  --esp-3: 24px;
+  --esp-4: 32px;
+  --esp-5: 48px;
+
+  /* Sombras neon */
+  --glow-ciano: 0 0 8px rgba(0, 240, 255, 0.6), 0 0 16px rgba(0, 240, 255, 0.3);
+  --glow-roxo: 0 0 10px rgba(123, 47, 190, 0.7), 0 0 20px rgba(123, 47, 190, 0.4);
+  --glow-verde: 0 0 8px rgba(91, 227, 39, 0.6);
+
+  /* Raio de borda (cantos levemente arredondados, estilo do protótipo) */
+  --raio: 6px;
+  --raio-grande: 10px;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--fonte-mono);
+  background-color: var(--navy-800);
+  color: var(--texto);
+  min-height: 100vh;
+  min-height: 100dvh; /* dvh para celular com barra dinâmica */
+  overflow-x: hidden;
+  position: relative;
+  /* Impede seleção acidental de texto durante o jogo */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  image-rendering: pixelated; /* mantém nitidez de pixel art */
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+ul, ol { list-style: none; }
+
+/* Utilitário para ocultar elementos mantendo no DOM */
+.oculto {
+  display: none !important;
+}
+
+/* ---------- Acessibilidade ---------- */
+:focus-visible {
+  outline: 2px solid var(--ciano);
+  outline-offset: 2px;
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================= */
+/* Fundo de engrenagens — duas camadas de SVG girando devagar     */
+/* Decorativo, fica atrás de todo o conteúdo (z-index negativo).  */
+/* ============================================================= */
+#bg-engrenagens {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--navy-800);
+  /* Gradiente sutil para dar profundidade (mais escuro nas bordas) */
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(28, 48, 72, 0.45), transparent 70%),
+    radial-gradient(ellipse at 80% 90%, rgba(123, 47, 190, 0.08), transparent 60%);
+  overflow: hidden;
+}
+
+/* As engrenagens em si são desenhadas via ::before e ::after com
+   um SVG inline em data-uri, girando com keyframes diferentes. */
+#bg-engrenagens::before,
+#bg-engrenagens::after {
+  content: "";
+  position: absolute;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+}
+
+/* Engrenagem grande, canto superior esquerdo */
+#bg-engrenagens::before {
+  width: 320px;
+  height: 320px;
+  top: -80px;
+  left: -90px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23142436' d='M54 4h-8l-2 9-6 2-7-6-6 6 6 7-2 6-9 2v8l9 2 2 6-6 7 6 6 7-6 6 2 2 9h8l2-9 6-2 7 6 6-6-6-7 2-6 9-2v-8l-9-2-2-6 6-7-6-6-7 6-6-2z'/><circle cx='50' cy='50' r='12' fill='%230D1B2A'/></svg>");
+  background-size: contain;
+  animation: girar 40s linear infinite;
+}
+
+/* Engrenagem menor, canto inferior direito, girando ao contrário */
+#bg-engrenagens::after {
+  width: 220px;
+  height: 220px;
+  bottom: -60px;
+  right: -50px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23142436' d='M54 4h-8l-2 9-6 2-7-6-6 6 6 7-2 6-9 2v8l9 2 2 6-6 7 6 6 7-6 6 2 2 9h8l2-9 6-2 7 6 6-6-6-7 2-6 9-2v-8l-9-2-2-6 6-7-6-6-7 6-6-2z'/><circle cx='50' cy='50' r='12' fill='%230D1B2A'/></svg>");
+  background-size: contain;
+  animation: girar-reverso 55s linear infinite;
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes girar-reverso {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}

@@ -1,0 +1,335 @@
+/* ============================================================= */
+/* screens.css — estilos específicos de cada tela                 */
+/* ============================================================= */
+
+/* ---------------------- TELA TCLE ---------------------------- */
+#tela-tcle { justify-content: center; align-items: center; }
+
+.tcle-card {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--navy-700);
+  border: 2px solid var(--ciano);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--glow-ciano);
+  padding: var(--esp-3);
+}
+
+.tcle-titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 28px;
+  text-align: center;
+  color: var(--ciano);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 3px 3px 0 var(--roxo);
+  letter-spacing: 2px;
+}
+
+.tcle-subtitulo {
+  text-align: center;
+  font-size: 18px;
+  color: var(--texto-suave);
+  margin-bottom: var(--esp-3);
+}
+
+.tcle-texto {
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--texto-suave);
+  background-color: var(--navy-900);
+  border: 1px solid var(--navy-500);
+  border-radius: var(--raio);
+  padding: var(--esp-2);
+  max-height: 38vh;
+  overflow-y: auto;
+  margin-bottom: var(--esp-2);
+}
+.tcle-texto h4 { color: var(--ciano-claro); font-size: 17px; margin: var(--esp-1) 0 4px; font-family: var(--fonte-pixel); }
+.tcle-texto p { margin-bottom: var(--esp-1); }
+
+.tcle-tipo {
+  border: 1px solid var(--navy-500);
+  border-radius: var(--raio);
+  padding: var(--esp-2);
+  margin-bottom: var(--esp-2);
+  font-size: 18px;
+  color: var(--texto-suave);
+}
+.tcle-tipo legend { padding: 0 6px; color: var(--ciano-claro); }
+.tcle-tipo label { display: block; padding: 4px 0; cursor: pointer; }
+
+.tcle-aceite {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  font-size: 19px;
+  color: var(--texto);
+  margin-bottom: var(--esp-3);
+  cursor: pointer;
+}
+.tcle-aceite input { width: 20px; height: 20px; accent-color: var(--ciano); }
+
+.tcle-botoes {
+  display: flex;
+  gap: var(--esp-2);
+}
+.tcle-botoes .btn { flex: 1; }
+
+.tcle-recusado {
+  margin-top: var(--esp-2);
+  text-align: center;
+  color: var(--vermelho);
+  font-size: 17px;
+}
+
+/* ---------------------- TELA TESTE --------------------------- */
+#tela-teste { justify-content: center; align-items: center; }
+
+.teste-card {
+  width: 100%;
+  max-width: 560px;
+  background-color: var(--navy-700);
+  border: 2px solid var(--roxo);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--glow-roxo);
+  padding: var(--esp-3);
+}
+
+.teste-titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 18px;
+  color: var(--ciano);
+  margin-bottom: var(--esp-1);
+}
+.teste-instrucao { font-size: 18px; color: var(--texto-suave); margin-bottom: var(--esp-3); }
+
+.teste-pergunta {
+  margin-bottom: var(--esp-3);
+  padding-bottom: var(--esp-2);
+  border-bottom: 1px solid var(--navy-500);
+}
+.teste-pergunta__enunciado {
+  font-size: 20px;
+  color: var(--texto);
+  margin-bottom: var(--esp-2);
+  line-height: 1.4;
+}
+.teste-opcao {
+  display: block;
+  font-size: 19px;
+  color: var(--texto-suave);
+  background-color: var(--navy-800);
+  border: 1px solid var(--navy-500);
+  border-radius: var(--raio);
+  padding: 12px var(--esp-2);
+  margin-bottom: var(--esp-1);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.teste-opcao:hover { border-color: var(--ciano-escuro); }
+.teste-opcao input { margin-right: var(--esp-1); accent-color: var(--ciano); }
+/* Opção marcada ganha destaque ciano */
+.teste-opcao:has(input:checked) {
+  border-color: var(--ciano);
+  background-color: rgba(0, 240, 255, 0.08);
+  color: var(--texto);
+}
+
+#btn-teste-enviar { width: 100%; }
+
+/* ---------------------- TELA MENU ---------------------------- */
+#tela-menu { justify-content: center; align-items: center; text-align: center; }
+
+.menu-conteudo { width: 100%; }
+
+.menu-logo {
+  font-family: var(--fonte-pixel);
+  font-size: 40px;
+  color: var(--ciano);
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.8), 4px 4px 0 var(--roxo);
+  letter-spacing: 3px;
+  margin-bottom: var(--esp-1);
+  animation: logo-entrada 0.8s ease;
+}
+
+/* Animação de entrada do logo: surge de cima com leve quique */
+@keyframes logo-entrada {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.85); }
+  60% { opacity: 1; transform: translateY(6px) scale(1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.menu-tagline {
+  font-size: 22px;
+  color: var(--roxo-claro);
+  margin-bottom: var(--esp-5);
+  letter-spacing: 1px;
+}
+
+.menu-nav { width: 100%; }
+
+/* ------------------ TELA SELEÇÃO DE MÓDULO ------------------- */
+.cards-modulos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-2);
+  width: 100%;
+}
+
+.card-modulo {
+  background-color: var(--navy-700);
+  border: 2px solid var(--roxo);
+  border-radius: var(--raio-grande);
+  padding: var(--esp-3) var(--esp-2);
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s;
+  cursor: pointer;
+}
+.card-modulo:hover {
+  transform: translateY(-4px);
+  border-color: var(--ciano);
+  box-shadow: var(--glow-ciano);
+}
+.card-modulo--bloqueado {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.card-modulo--bloqueado:hover { transform: none; border-color: var(--roxo); box-shadow: none; }
+
+.card-modulo__icone {
+  font-size: 44px;
+  color: var(--ciano);
+  margin-bottom: var(--esp-2);
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.5));
+  line-height: 1;
+}
+.card-modulo__nome {
+  font-family: var(--fonte-pixel);
+  font-size: 18px;
+  color: var(--ciano);
+  margin-bottom: var(--esp-1);
+  letter-spacing: 1px;
+}
+.card-modulo__desc {
+  font-size: 18px;
+  color: var(--texto-suave);
+  margin-bottom: var(--esp-2);
+  min-height: 2.6em;
+}
+.card-modulo__missoes {
+  font-size: 16px;
+  color: var(--verde);
+  margin-top: 6px;
+  font-family: var(--fonte-pixel);
+}
+
+/* ------------------- TELA DATA ARCHIVES ---------------------- */
+.archives-corpo { width: 100%; }
+
+.archives-secao-titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 12px;
+  color: var(--texto-suave);
+  letter-spacing: 1px;
+  margin: var(--esp-2) 0 var(--esp-1);
+}
+
+.archives-modulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  background-color: var(--navy-700);
+  border: 1px solid var(--navy-500);
+  border-radius: var(--raio);
+  padding: var(--esp-2);
+  margin-bottom: var(--esp-1);
+}
+.archives-modulo__icone { font-size: 26px; color: var(--ciano); }
+.archives-modulo__info { flex: 1; }
+.archives-modulo__nome {
+  font-family: var(--fonte-pixel);
+  font-size: 11px;
+  color: var(--texto);
+  margin-bottom: 6px;
+}
+.archives-modulo__missoes {
+  font-size: 15px;
+  color: var(--verde);
+  font-family: var(--fonte-pixel);
+  text-align: right;
+}
+
+.archives-metrica {
+  font-family: var(--fonte-pixel);
+  font-size: 12px;
+  color: var(--ciano-claro);
+  margin: var(--esp-2) 0 var(--esp-1);
+}
+.archives-metrica span { color: var(--verde); }
+
+.archives-conquistas {
+  display: flex;
+  gap: var(--esp-2);
+  flex-wrap: wrap;
+  margin: var(--esp-1) 0 var(--esp-3);
+}
+.conquista {
+  flex: 1;
+  min-width: 90px;
+  text-align: center;
+  background-color: var(--navy-700);
+  border: 1px solid var(--navy-500);
+  border-radius: var(--raio);
+  padding: var(--esp-2) 6px;
+}
+.conquista--bloqueada { opacity: 0.35; filter: grayscale(0.8); }
+.conquista__medalha { font-size: 32px; line-height: 1; }
+.conquista__nome {
+  font-family: var(--fonte-pixel);
+  font-size: 8px;
+  color: var(--texto-suave);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.archives-session {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  flex-wrap: wrap;
+  background-color: var(--navy-900);
+  border: 1px solid var(--navy-500);
+  border-radius: var(--raio);
+  padding: var(--esp-2);
+  margin-bottom: var(--esp-2);
+  font-size: 17px;
+  color: var(--texto-suave);
+}
+.archives-session code { color: var(--ciano); word-break: break-all; }
+.btn-copiar {
+  font-family: var(--fonte-pixel);
+  font-size: 9px;
+  padding: 8px 10px;
+  border: 1px solid var(--ciano);
+  border-radius: 4px;
+  color: var(--ciano);
+  background-color: rgba(0, 240, 255, 0.08);
+}
+
+.archives-forms {
+  display: block;
+  text-align: center;
+  font-family: var(--fonte-pixel);
+  font-size: 11px;
+  color: var(--azul-escuro);
+  background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+  border-radius: var(--raio);
+  padding: 16px;
+  text-decoration: none;
+  box-shadow: var(--glow-verde);
+}
+
+/* Desktop: cards de módulo lado a lado, como no protótipo */
+@media (min-width: 768px) {
+  .cards-modulos { grid-template-columns: repeat(3, 1fr); }
+  .menu-logo { font-size: 56px; }
+}

@@ -1,0 +1,212 @@
+/* ============================================================= */
+/* layout.css — componentes estruturais reutilizáveis             */
+/* Sistema de telas (SPA), botões neon, modais, topo, progresso.  */
+/* Mobile-first: estilos base para celular; @media amplia depois. */
+/* ============================================================= */
+
+/* ---------- Sistema de telas ---------- */
+#app {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.tela {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--esp-3) var(--esp-2);
+}
+
+/* Apenas a tela ativa aparece, com leve fade de entrada */
+.tela--ativa {
+  display: flex;
+  animation: fade-tela 0.35s ease;
+}
+
+@keyframes fade-tela {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  font-family: var(--fonte-pixel);
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 14px 18px;
+  border-radius: var(--raio);
+  color: var(--texto);
+  background-color: var(--navy-600);
+  border: 2px solid var(--navy-500);
+  transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  text-align: center;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Botão primário: ciano com glow, estilo [ START MISSION ] do protótipo */
+.btn--primario {
+  background-color: rgba(0, 240, 255, 0.08);
+  border-color: var(--ciano);
+  color: var(--ciano-claro);
+  box-shadow: var(--glow-ciano);
+}
+.btn--primario:hover:not(:disabled) {
+  background-color: rgba(0, 240, 255, 0.16);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.8), 0 0 24px rgba(123, 47, 190, 0.4);
+}
+
+/* Botão secundário: roxo */
+.btn--secundario {
+  background-color: rgba(123, 47, 190, 0.15);
+  border-color: var(--roxo);
+  color: var(--roxo-claro);
+}
+.btn--secundario:hover:not(:disabled) {
+  background-color: rgba(123, 47, 190, 0.28);
+  box-shadow: var(--glow-roxo);
+}
+
+/* Botões do menu principal: largos, com colchetes desenhados via texto */
+.btn--menu {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto var(--esp-2);
+  font-size: 13px;
+  padding: 18px;
+  background-color: rgba(20, 36, 54, 0.85);
+  border-color: var(--ciano);
+  color: var(--ciano-claro);
+  box-shadow: 0 0 6px rgba(0, 240, 255, 0.3), inset 0 0 12px rgba(123, 47, 190, 0.15);
+}
+.btn--menu:hover {
+  border-color: var(--ciano-claro);
+  box-shadow: var(--glow-ciano), inset 0 0 16px rgba(123, 47, 190, 0.25);
+}
+.btn--menu.btn--sair {
+  border-color: var(--roxo);
+  color: var(--roxo-claro);
+}
+
+/* Botão voltar: pequeno, com seta */
+.btn--voltar {
+  font-size: 9px;
+  padding: 10px 14px;
+  border-color: var(--roxo);
+  color: var(--ciano-claro);
+  background-color: rgba(123, 47, 190, 0.12);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Topo de tela (cabeçalho com voltar + título) ---------- */
+.topo-tela {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-3);
+}
+
+.topo-titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 16px;
+  color: var(--ciano);
+  text-shadow: var(--glow-ciano);
+  letter-spacing: 1px;
+}
+
+/* ---------- Barra de progresso (verde-limão, estilo protótipo) ---------- */
+.barra-progresso {
+  width: 100%;
+  height: 14px;
+  background-color: var(--navy-700);
+  border: 1px solid var(--navy-500);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: var(--esp-1) 0;
+}
+
+.barra-progresso__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+  box-shadow: var(--glow-verde);
+  transition: width 0.4s ease;
+}
+
+/* ---------- Modal genérico ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--esp-2);
+  background-color: rgba(5, 11, 18, 0.85);
+  backdrop-filter: blur(2px);
+  animation: fade-tela 0.25s ease;
+}
+
+.modal-caixa {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--navy-700);
+  border: 2px solid var(--ciano);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--glow-ciano);
+  padding: var(--esp-3);
+}
+
+.modal-titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 13px;
+  color: var(--ciano);
+  margin-bottom: var(--esp-2);
+}
+
+.modal-conteudo {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  margin-bottom: var(--esp-3);
+}
+.modal-conteudo p { margin-bottom: var(--esp-1); }
+.modal-conteudo strong { color: var(--ciano-claro); }
+
+/* ---------- sessionId no rodapé do menu ---------- */
+.session-rodape {
+  margin-top: auto;
+  padding-top: var(--esp-2);
+  text-align: center;
+  font-size: 16px;
+  color: var(--texto-apagado);
+  letter-spacing: 1px;
+}
+.session-rodape span { color: var(--ciano-escuro); }
+
+/* ============================================================= */
+/* Breakpoints — mobile-first. Tablet a partir de 768px, desktop  */
+/* a partir de 1024px. O protótipo é desktop, então no amplo a    */
+/* gente espalha mais o conteúdo.                                 */
+/* ============================================================= */
+@media (min-width: 768px) {
+  .tela { padding: var(--esp-4) var(--esp-4); }
+  .topo-titulo { font-size: 22px; }
+  .btn { font-size: 12px; }
+}
+
+@media (min-width: 1024px) {
+  .topo-titulo { font-size: 26px; }
+}

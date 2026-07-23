@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="DataRun - jogo educativo para ensino de estruturas de dados (listas, pilhas e filas)" />
+  <title>DataRun — A Fábrica de Algoritmos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/fundo.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/modules.css" />
+  <link rel="stylesheet" href="css/fases.css" />
+</head>
+<body class="tela-inicial">
+  <!-- ===================== CENÁRIO DE FUNDO ===================== -->
+  <!-- Engrenagens em todas as telas + esteiras animadas na inicial -->
+  <div id="bg-engrenagens" aria-hidden="true">
+    <div class="engrenagem eng-1"></div>
+    <div class="engrenagem eng-2"></div>
+    <div class="engrenagem eng-3"></div>
+    <div class="engrenagem eng-4"></div>
+    <div class="engrenagem eng-5"></div>
+    <div class="engrenagem eng-6"></div>
+    <div class="engrenagem eng-7"></div>
+    <div class="engrenagem eng-8"></div>
+
+    <!-- Esteiras com caixinhas circulando (só na tela inicial) -->
+    <div class="esteira-bg esteira-bg--1">
+      <div class="esteira-bg__caixas">
+        <span class="caixa-bg caixa-bg--ciano"></span><span class="caixa-bg caixa-bg--roxo"></span>
+        <span class="caixa-bg caixa-bg--amarelo"></span><span class="caixa-bg caixa-bg--ciano"></span>
+        <span class="caixa-bg caixa-bg--verde"></span><span class="caixa-bg caixa-bg--roxo"></span>
+        <span class="caixa-bg caixa-bg--ciano"></span><span class="caixa-bg caixa-bg--amarelo"></span>
+        <span class="caixa-bg caixa-bg--verde"></span><span class="caixa-bg caixa-bg--ciano"></span>
+      </div>
+      <div class="esteira-bg__trilho"></div>
+    </div>
+    <div class="esteira-bg esteira-bg--2">
+      <div class="esteira-bg__caixas">
+        <span class="caixa-bg caixa-bg--roxo"></span><span class="caixa-bg caixa-bg--ciano"></span>
+        <span class="caixa-bg caixa-bg--verde"></span><span class="caixa-bg caixa-bg--amarelo"></span>
+        <span class="caixa-bg caixa-bg--roxo"></span><span class="caixa-bg caixa-bg--ciano"></span>
+        <span class="caixa-bg caixa-bg--amarelo"></span><span class="caixa-bg caixa-bg--verde"></span>
+        <span class="caixa-bg caixa-bg--ciano"></span><span class="caixa-bg caixa-bg--roxo"></span>
+      </div>
+      <div class="esteira-bg__trilho"></div>
+    </div>
+    <div class="esteira-bg esteira-bg--3">
+      <div class="esteira-bg__caixas">
+        <span class="caixa-bg caixa-bg--amarelo"></span><span class="caixa-bg caixa-bg--verde"></span>
+        <span class="caixa-bg caixa-bg--ciano"></span><span class="caixa-bg caixa-bg--roxo"></span>
+        <span class="caixa-bg caixa-bg--ciano"></span><span class="caixa-bg caixa-bg--amarelo"></span>
+        <span class="caixa-bg caixa-bg--verde"></span><span class="caixa-bg caixa-bg--roxo"></span>
+        <span class="caixa-bg caixa-bg--ciano"></span><span class="caixa-bg caixa-bg--verde"></span>
+      </div>
+      <div class="esteira-bg__trilho"></div>
+    </div>
+    <div class="esteira-bg esteira-bg--4">
+      <div class="esteira-bg__caixas">
+        <span class="caixa-bg caixa-bg--verde"></span><span class="caixa-bg caixa-bg--ciano"></span>
+        <span class="caixa-bg caixa-bg--roxo"></span><span class="caixa-bg caixa-bg--amarelo"></span>
+        <span class="caixa-bg caixa-bg--ciano"></span><span class="caixa-bg caixa-bg--verde"></span>
+        <span class="caixa-bg caixa-bg--roxo"></span><span class="caixa-bg caixa-bg--ciano"></span>
+        <span class="caixa-bg caixa-bg--amarelo"></span><span class="caixa-bg caixa-bg--verde"></span>
+      </div>
+      <div class="esteira-bg__trilho"></div>
+    </div>
+  </div>
+
+  <main id="app">
+
+    <!-- =================== TELA 1: MENU ======================== -->
+    <section id="tela-menu" class="tela tela--ativa" aria-label="Menu principal">
+      <div class="menu-conteudo">
+        <h1 class="menu-logo">DATARUN</h1>
+        <p class="menu-tagline">A Fábrica de Algoritmos</p>
+
+        <nav class="menu-nav">
+          <button class="btn btn--menu" data-nav="selecao">[ INICIAR MISSÃO ]</button>
+          <button class="btn btn--menu" data-nav="archives">[ MEU PROGRESSO ]</button>
+          <button class="btn btn--menu" id="btn-orientacoes">[ COMO JOGAR ]</button>
+          <a class="btn btn--menu btn--forms" id="link-forms-menu" href="#" target="_blank" rel="noopener">[ QUESTIONÁRIO ]</a>
+          <button class="btn btn--menu btn--sair" id="btn-sair">[ SAIR ]</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============== TELA 2: SELEÇÃO DE MÓDULO ================ -->
+    <section id="tela-selecao" class="tela" aria-label="Seleção de setor">
+      <header class="topo-tela">
+        <button class="btn btn--voltar" data-nav="menu">‹ Voltar</button>
+        <h2 class="topo-titulo">Escolha um setor</h2>
+      </header>
+      <p class="selecao-sub">Cada setor ensina uma estrutura de dados</p>
+      <div class="cards-modulos" id="cards-modulos"></div>
+    </section>
+
+    <!-- ================= TELA 3: FASE (JOGO) =================== -->
+    <section id="tela-fase" class="tela" aria-label="Fase do setor">
+      <header class="topo-tela topo-jogo">
+        <button class="btn btn--voltar" id="btn-sair-modulo">‹ Sair</button>
+        <div class="jogo-status">
+          <span class="jogo-fase" id="jogo-fase">Fase 1/6</span>
+          <span class="jogo-modulo-nome" id="jogo-modulo-nome"></span>
+        </div>
+      </header>
+
+      <div class="barra-progresso"><div class="barra-progresso__fill" id="barra-fase-fill"></div></div>
+
+      <div class="fase-corpo" id="fase-corpo">
+        <div class="robo-dialogo" id="robo-dialogo">
+          <div class="robo-avatar" aria-hidden="true">🤖</div>
+          <div class="robo-balao" id="robo-balao"></div>
+        </div>
+
+        <div class="fase-palco" id="fase-palco"></div>
+
+        <div class="fase-interacao" id="fase-interacao"></div>
+
+        <div class="jogo-feedback oculto" id="fase-feedback"></div>
+      </div>
+
+      <div class="fase-rodape">
+        <button class="btn btn--primario oculto" id="btn-fase-avancar">Continuar ▶</button>
+      </div>
+    </section>
+
+    <!-- ============== TELA 4: MEU PROGRESSO ==================== -->
+    <section id="tela-archives" class="tela" aria-label="Meu progresso">
+      <header class="topo-tela">
+        <button class="btn btn--voltar" data-nav="menu">‹ Voltar</button>
+        <h2 class="topo-titulo">Meu progresso</h2>
+      </header>
+      <div class="archives-corpo" id="archives-corpo"></div>
+    </section>
+
+  </main>
+
+  <!-- Botão de som, fixo no canto. Permite desligar áudio a qualquer momento. -->
+  <button id="btn-som" class="btn-som" aria-label="Ligar ou desligar o som" title="Ligar/desligar som">
+    <span id="btn-som-icone">🔊</span>
+  </button>
+
+  <div id="modal" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-caixa">
+      <h3 class="modal-titulo" id="modal-titulo"></h3>
+      <div class="modal-conteudo" id="modal-conteudo"></div>
+      <button class="btn btn--primario" id="modal-fechar">Entendi</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

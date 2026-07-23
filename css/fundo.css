@@ -1,0 +1,131 @@
+/* ============================================================= */
+/* fundo.css — cenário animado da fábrica                         */
+/* Esteiras com caixinhas circulando (tela inicial) e engrenagens */
+/* em todas as telas. Tudo em CSS puro, sem imagens externas.     */
+/* ============================================================= */
+
+#bg-engrenagens {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--navy-800);
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(28, 48, 72, 0.5), transparent 70%),
+    radial-gradient(ellipse at 85% 90%, rgba(123, 47, 190, 0.10), transparent 60%);
+}
+
+/* ---------- Engrenagens ---------- */
+/* Camada de engrenagens: várias, em tamanhos e velocidades
+   diferentes, com opacidade baixa para não competir com o texto. */
+.engrenagem {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.30;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23203348' d='M54 4h-8l-2 9-6 2-7-6-6 6 6 7-2 6-9 2v8l9 2 2 6-6 7 6 6 7-6 6 2 2 9h8l2-9 6-2 7 6 6-6-6-7 2-6 9-2v-8l-9-2-2-6 6-7-6-6-7 6-6-2z'/><circle cx='50' cy='50' r='13' fill='%230D1B2A'/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+/* Rotações lentas — nada de movimento nervoso */
+@keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes girar-rev { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+/* Posições/tamanhos variados (8 engrenagens espalhadas) */
+.eng-1 { width: 300px; height: 300px; top: -70px;  left: -80px;  animation: girar 60s linear infinite; }
+.eng-2 { width: 190px; height: 190px; top: 12%;    right: -50px; animation: girar-rev 48s linear infinite; }
+.eng-3 { width: 140px; height: 140px; top: 40%;    left: 6%;     animation: girar 42s linear infinite; opacity: 0.22; }
+.eng-4 { width: 230px; height: 230px; bottom: -60px; right: 8%;  animation: girar-rev 70s linear infinite; }
+.eng-5 { width: 110px; height: 110px; top: 58%;    right: 22%;   animation: girar 36s linear infinite; opacity: 0.20; }
+.eng-6 { width: 165px; height: 165px; bottom: 14%; left: -40px;  animation: girar-rev 54s linear infinite; }
+.eng-7 { width: 90px;  height: 90px;  top: 26%;    left: 44%;    animation: girar 30s linear infinite; opacity: 0.16; }
+.eng-8 { width: 125px; height: 125px; bottom: 34%; right: 44%;   animation: girar-rev 44s linear infinite; opacity: 0.18; }
+
+/* ---------- Esteiras com caixas circulando ---------- */
+/* Só aparecem na tela inicial (body.tela-inicial), como nos mockups */
+.esteira-bg {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 26px;
+  display: none; /* ativado por body.tela-inicial */
+  opacity: 0.55;
+}
+body.tela-inicial .esteira-bg { display: block; }
+
+/* Trilho metálico com "roletes" desenhados por gradiente repetido */
+.esteira-bg__trilho {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 16px),
+    linear-gradient(180deg, #8b97a3, #5a6570 60%, #3c454e);
+  border-radius: 3px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.35);
+}
+/* Pinos amarelos da esteira, como no mockup */
+.esteira-bg__trilho::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, var(--amarelo) 0 6px, transparent 6px 46px);
+  opacity: 0.75;
+  border-radius: 3px;
+}
+
+/* Faixa de caixinhas que desliza sobre o trilho */
+.esteira-bg__caixas {
+  position: absolute;
+  bottom: 12px;
+  display: flex;
+  gap: 54px;
+  will-change: transform;
+}
+.caixa-bg {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  box-shadow: inset -2px -2px 0 rgba(0,0,0,0.3), inset 2px 2px 0 rgba(255,255,255,0.35);
+  position: relative;
+}
+/* olhinhos das criaturas-dado */
+.caixa-bg::before {
+  content: "";
+  position: absolute;
+  top: 6px; left: 4px;
+  width: 2px; height: 2px;
+  background: rgba(0,0,0,0.65);
+  box-shadow: 6px 0 0 rgba(0,0,0,0.65);
+}
+.caixa-bg--ciano   { background: #00F0FF; }
+.caixa-bg--roxo    { background: #b15cff; }
+.caixa-bg--amarelo { background: #FFB627; }
+.caixa-bg--verde   { background: #5BE327; }
+
+/* Movimento lento e contínuo, em direções alternadas */
+@keyframes correr-dir { from { transform: translateX(0); } to { transform: translateX(-220px); } }
+@keyframes correr-esq { from { transform: translateX(-220px); } to { transform: translateX(0); } }
+
+.esteira-bg--1 { top: 18%; }
+.esteira-bg--2 { top: 38%; }
+.esteira-bg--3 { top: 58%; }
+.esteira-bg--4 { top: 78%; }
+
+.esteira-bg--1 .esteira-bg__caixas { animation: correr-dir 14s linear infinite; }
+.esteira-bg--2 .esteira-bg__caixas { animation: correr-esq 18s linear infinite; }
+.esteira-bg--3 .esteira-bg__caixas { animation: correr-dir 16s linear infinite; }
+.esteira-bg--4 .esteira-bg__caixas { animation: correr-esq 20s linear infinite; }
+
+/* Em telas pequenas, menos esteiras para não poluir */
+@media (max-width: 600px) {
+  .esteira-bg--2, .esteira-bg--4 { display: none !important; }
+  .eng-7, .eng-8, .eng-5 { display: none; }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .engrenagem, .esteira-bg__caixas { animation: none !important; }
+}
